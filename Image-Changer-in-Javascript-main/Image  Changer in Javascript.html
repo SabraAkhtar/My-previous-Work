@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background: linear-gradient(to bottom, #020111, #0a1a3a, #000000);
+        }
+          img{
+            position: absolute; 
+            width: 300px;
+            height: 300px;
+           
+        }
+    </style>
+</head>
+<body>
+    <img src="final3.png" alt="">
+</body>
+<script>
+
+    let img=document.querySelector("img")
+document.addEventListener("mousemove",(e)=>{
+img.style.top=`${e.y}px`
+img.style.left=`${e.x}px`
+console.log(e)
+
+})
+</script>
+</html>

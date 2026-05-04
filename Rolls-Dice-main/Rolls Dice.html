@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Ludo</title>
+    <style>
+      *{
+        margin: 0px;
+        padding: 0px;
+
+      }
+      body{
+        margin: 0px;
+        padding: 0px;
+        background-color: pink;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        
+     
+
+      }
+      img{
+        width: 130px;
+        height:130px;
+        border-radius: 20px;
+        display: block;
+        margin:auto;
+       
+      }
+     .ludo{
+     background-color: rgb(250, 233, 212);
+     width: 350px;
+     height: 350px;
+     align-content: center;
+     text-align: center;
+    border-radius: 20px;
+    padding: 40px;
+     }
+     h1{
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 50px;
+        font-weight: 700;
+     }
+     button{
+        font-size: 20px;
+        padding: 20px;
+        background-color: rgb(199, 41, 93);
+        border-radius: 10px;
+        margin-top: 30px;
+        margin-bottom: 30px;
+     }
+    </style>
+</head>
+<body>
+   <div class="ludo">
+  <h1>LuDo GaMe</h1>
+   <img src="dice1.jpg" alt="">
+
+  <button>ROLLS DICE</button>
+  </div>
+
+
+</body>
+<script>
+    let head=document.querySelector("h1");
+    let img=document.querySelector("img");
+    let btn=document.querySelector("button");
+    btn.addEventListener("click",()=>{
+    let randomNum=(Math.ceil(Math.random()* 6));
+    console.log(randomNum)
+    head.textContent=`You Got  ${randomNum}`;
+    img.src = "dice" + randomNum + ".jpg";
+
+    })
+
+
+</script>
+</html>

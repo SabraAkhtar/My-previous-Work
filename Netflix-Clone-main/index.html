@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Netflix Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      background-color: #000;
+      color: #ccc;
+    }
+
+    /* === HERO SECTION === */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      background: url('bg image.jpg') no-repeat center/cover;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    /* dark overlay  */
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+
+    /* === NAVBAR === */
+    .top-nav {
+      position: absolute;
+      top: 20px;
+      width: 90%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .top-nav .my-logo {
+      font-size: 2rem;
+      font-weight: bold;
+      color: red;
+    }
+
+    .top-nav .login-btn {
+      background-color: red;
+      color: white;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    /* === HERO TEXT === */
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    /* === EMAIL FORM === */
+    .join-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .join-form input[type="email"] {
+      padding: 15px;
+      font-size: 1rem;
+      width: 250px;
+      border: none;
+      border-radius: 3px;
+    }
+
+    .join-form button {
+      padding: 15px 25px;
+      font-size: 1rem;
+      background-color: red;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .join-form button:hover {
+      background-color: #ff1a1a;
+    }
+
+    /* === TRENDING MOVIES === */
+    
+.section {
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Trending Now */
+    .trending h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .trending-list {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .trending-list::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .trending-list::-webkit-scrollbar-thumb {
+      background: #555;
+      border-radius: 4px;
+    }
+
+    .trending-item {
+      position: relative;
+      min-width: 160px;
+      flex: 0 0 auto;
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .trending-item:hover {
+      transform: scale(1.05);
+    }
+
+    .trending-item img {
+      width: 100%;
+      display: block;
+    }
+
+    .trending-item span {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 1px 1px 4px #000;
+    }
+
+    /* === MORE REASONS === */
+    .reasons-section {
+      margin-top: 60px;
+    }
+
+    .reasons-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .reasons-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .reason-box {
+      background: linear-gradient(135deg, #1a1a2e, #0f0f1f);
+      flex: 1 1 calc(25% - 20px);
+      padding: 20px;
+      border-radius: 10px;
+      min-width: 220px;
+      position: relative;
+      transition: transform 0.3s, background 0.3s;
+      cursor: pointer;
+    }
+
+    .reason-box:hover {
+      transform: translateY(-5px);
+      background: linear-gradient(135deg, #2e1a3c, #1f0f2f);
+    }
+
+    .reason-box h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .reason-box p {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .reason-box .icon {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      font-size: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .reasons-list {
+        flex-direction: column;
+      }
+      .reason-box {
+        flex: 1 1 100%;
+      }
+    }
+
+    /* === FAQ SECTION === */
+    .faq-container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .faq-container h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      background-color: #333;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    .faq-item input {
+      display: none;
+    }
+
+    .faq-question {
+      padding: 18px 20px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-question:hover {
+      background-color: #444;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      background-color: #222;
+      padding: 0 20px;
+    }
+
+    .faq-answer p {
+      margin: 15px 0;
+    }
+
+    .faq-item input:checked ~ .faq-answer {
+      max-height: 200px;
+      padding: 15px 20px;
+    }
+
+    .plus {
+      font-size: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .faq-item input:checked + label .plus {
+      transform: rotate(45deg);
+    }
+
+    /* === EMAIL SECTION === */
+    .email-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .email-section p {
+      margin-bottom: 15px;
+    }
+
+    .email-input {
+      padding: 12px;
+      width: 250px;
+      border: none;
+      border-radius: 2px;
+      margin-right: 10px;
+    }
+
+    .email-btn {
+      padding: 12px 20px;
+      background-color: red;
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .email-btn:hover {
+      background-color: #ff1a1a;
+    }
+
+    @media (max-width: 500px) {
+      .email-input {
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .email-btn {
+        width: 100%;
+      }
+    }
+
+    /* === FOOTER === */
+    .footer-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 4%;
+      color: #737373;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .footer-links li a {
+      color: #737373;
+      text-decoration: none;
+    }
+
+    .footer-links li a:hover {
+      text-decoration: underline;
+    }
+
+    .language-selector select {
+      background-color: rgba(0,0,0,0.4);
+      color: #fff;
+      padding: 12px 25px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 740px) {
+      .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Hero banner part -->
+  <section class="hero-section">
+    <div class="top-nav">
+      <div class="my-logo">NETFLIX</div>
+      <button class="login-btn">Sign In</button>
+    </div>
+
+    <!-- Main heading and email -->
+    <div class="hero-text">
+      <h1>Unlimited movies, TV shows, and more</h1>
+      <p>Starts at Rs 250. Cancel anytime.</p>
+      <p>Ready to watch? Enter your email to create or restart your membership.</p>
+      
+      <!-- Email input box -->
+      <form class="join-form">
+        <input type="email" placeholder="Email address" required>
+        <button type="submit">Get Started</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Movies trending part -->
+    <section class="section trending">
+    <h2>Trending Now</h2>
+    <div class="trending-list">
+      <div class="trending-item">
+        <img src="movie 2.webp" alt="Dhurandhar">
+        <span>1</span>
+      </div>
+      <div class="trending-item">
+        <img src="movie 3.webp" alt="Stranger Things">
+        <span>2</span>
+      </div>
+      <div class="trending-item">
+        <img src="movie 5.webp" alt="Askaree">
+        <span>3</span>
+      </div>
+      <div class="trending-item">
+        <img src="movie 6.webp" alt="Royal Rumble">
+        <span>4</span>
+      </div>
+      <div class="trending-item">
+        <img src="movie1.webp" alt="Tere Ishk Mein">
+        <span>5</span>
+      </div>
+      <div class="trending-item">
+        <img src="7.webp" alt="Haq">
+        <span>6</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reasons why join -->
+  <section class="reasons-section">
+    <h2>More Reasons to Join</h2>
+    <div class="reasons-list">
+      <div class="reason-box">
+        <h3>Enjoy on your TV</h3>
+        <p>Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.</p>
+        <div class="icon">📺</div>
+      </div>
+      <div class="reason-box">
+        <h3>Download your shows</h3>
+        <p>Save your favorites easily and always have something to watch.</p>
+        <div class="icon">⬇️</div>
+      </div>
+      <div class="reason-box">
+        <h3>Watch everywhere</h3>
+        <p>Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.</p>
+        <div class="icon">🔭</div>
+      </div>
+      <div class="reason-box">
+        <h3>Create profiles for kids</h3>
+        <p>Send kids on adventures with their favorite characters in a space made just for them.</p>
+        <div class="icon">👶</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ questions -->
+  <div class="faq-container">
+    <h1>Frequently Asked Questions</h1>
+
+    <div class="faq-item">
+      <input type="checkbox" id="faq1">
+      <label class="faq-question" for="faq1">
+        <span>What is Netflix?</span>
+        <span class="plus">+</span>
+      </label>
+      <div class="faq-answer">
+        <p>Netflix is a streaming service that offers a wide variety of TV shows, movies, anime, documentaries, and more.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <input type="checkbox" id="faq2">
+      <label class="faq-question" for="faq2">
+        <span>How much does Netflix cost?</span>
+        <span class="plus">+</span>
+      </label>
+      <div class="faq-answer">
+        <p>Plans range from $6.99 to $19.99 per month. Watch as much as you want, anytime, anywhere.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom email box -->
+  <div class="email-section">
+    <p>Ready to watch? Enter your email to create or restart your membership.</p>
+    <input type="email" class="email-input" placeholder="Email address">
+    <button class="email-btn">Get Started</button>
+  </div>
+
+  <!-- Footer part -->
+  <footer class="footer-container">
+    <p>Questions? Contact us.</p>
+    <ul class="footer-links">
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Help Center</a></li>
+      <li><a href="#">Account</a></li>
+      <li><a href="#">Media Center</a></li>
+      <li><a href="#">Investor Relations</a></li>
+      <li><a href="#">Jobs</a></li>
+      <li><a href="#">Ways to Watch</a></li>
+      <li><a href="#">Terms of Use</a></li>
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Cookie Preferences</a></li>
+    </ul>
+    <div class="language-selector">
+      <select name="language">
+        <option value="en">English</option>
+      </select>
+    </div>
+    <p>Netflix Pakistan</p>
+  </footer>
+
+</body>
+</html>
+
+
+
+
